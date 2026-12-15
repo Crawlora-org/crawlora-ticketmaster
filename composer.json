@@ -1,0 +1,43 @@
+{
+  "name": "crawlora/ticketmaster",
+  "description": "PHP client for Crawlora's hosted Ticketmaster API. Access event discovery, attractions, venues, and city and category event listings.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "ticketmaster",
+    "ticketmaster-api",
+    "ticketmaster-scraper",
+    "ticketmaster-data",
+    "ticketmaster-event-discovery",
+    "ticketmaster-attractions",
+    "ticketmaster-venues"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Ticketmaster\\": "php/src/Crawlora/Ticketmaster/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Ticketmaster\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=ticketmaster-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-ticketmaster",
+    "docs": "https://github.com/Crawlora-org/crawlora-ticketmaster/blob/main/php/README.md"
+  }
+}

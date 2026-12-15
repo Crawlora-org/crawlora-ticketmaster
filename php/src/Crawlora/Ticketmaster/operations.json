@@ -1,0 +1,738 @@
+{
+  "platform": "ticketmaster",
+  "operationCount": 15,
+  "operationIds": [
+    "ticketmaster-attraction",
+    "ticketmaster-attraction-events",
+    "ticketmaster-attraction-related",
+    "ticketmaster-attraction-reviews",
+    "ticketmaster-discover-categories",
+    "ticketmaster-discover-category-events",
+    "ticketmaster-discover-cities",
+    "ticketmaster-discover-city-events",
+    "ticketmaster-event",
+    "ticketmaster-search-events",
+    "ticketmaster-suggest",
+    "ticketmaster-trending-attractions",
+    "ticketmaster-venue",
+    "ticketmaster-venue-enhanced-details",
+    "ticketmaster-venue-events"
+  ],
+  "methods": {
+    "attraction": "ticketmaster-attraction",
+    "attraction_events": "ticketmaster-attraction-events",
+    "attraction_related": "ticketmaster-attraction-related",
+    "attraction_reviews": "ticketmaster-attraction-reviews",
+    "discover_categories": "ticketmaster-discover-categories",
+    "discover_category_events": "ticketmaster-discover-category-events",
+    "discover_cities": "ticketmaster-discover-cities",
+    "discover_city_events": "ticketmaster-discover-city-events",
+    "event": "ticketmaster-event",
+    "search_events": "ticketmaster-search-events",
+    "suggest": "ticketmaster-suggest",
+    "trending_attractions": "ticketmaster-trending-attractions",
+    "venue": "ticketmaster-venue",
+    "venue_enhanced_details": "ticketmaster-venue-enhanced-details",
+    "venue_events": "ticketmaster-venue-events"
+  },
+  "operations": {
+    "ticketmaster-attraction": {
+      "id": "ticketmaster-attraction",
+      "method": "GET",
+      "path": "/ticketmaster/attraction",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Ticketmaster attraction id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "1688071"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ticketmaster-attraction-events": {
+      "id": "ticketmaster-attraction-events",
+      "method": "GET",
+      "path": "/ticketmaster/attraction-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevance",
+            "date"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Ticketmaster attraction id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "1688071"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based page (0-49)",
+          "in": "query",
+          "maximum": 49,
+          "minimum": 0,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": "date",
+          "description": "Result order",
+          "enum": [
+            "relevance",
+            "date"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ticketmaster-attraction-related": {
+      "id": "ticketmaster-attraction-related",
+      "method": "GET",
+      "path": "/ticketmaster/attraction-related",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Ticketmaster attraction id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "1688071"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ticketmaster-attraction-reviews": {
+      "id": "ticketmaster-attraction-reviews",
+      "method": "GET",
+      "path": "/ticketmaster/attraction-reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Ticketmaster attraction id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "1688071"
+        },
+        {
+          "default": 0,
+          "description": "Result offset (0-9995)",
+          "in": "query",
+          "maximum": 9995,
+          "minimum": 0,
+          "name": "offset",
+          "type": "integer"
+        },
+        {
+          "default": 10,
+          "description": "Reviews per page (10-50)",
+          "in": "query",
+          "maximum": 50,
+          "minimum": 10,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ticketmaster-discover-categories": {
+      "id": "ticketmaster-discover-categories",
+      "method": "GET",
+      "path": "/ticketmaster/discover-categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "section",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "concerts",
+            "sports",
+            "arts-theater",
+            "family"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "all",
+          "description": "Discover section",
+          "enum": [
+            "all",
+            "concerts",
+            "sports",
+            "arts-theater",
+            "family"
+          ],
+          "in": "query",
+          "name": "section",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "One-based page",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 50,
+          "description": "Categories per page",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ticketmaster-discover-category-events": {
+      "id": "ticketmaster-discover-category-events",
+      "method": "GET",
+      "path": "/ticketmaster/discover-category-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Ticketmaster discover category id",
+          "in": "query",
+          "name": "category_id",
+          "required": true,
+          "type": "string",
+          "x-example": "KnvZfZ7vAeA"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based page",
+          "in": "query",
+          "maximum": 49,
+          "minimum": 0,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ticketmaster-discover-cities": {
+      "id": "ticketmaster-discover-cities",
+      "method": "GET",
+      "path": "/ticketmaster/discover-cities",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "One-based page",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 50,
+          "description": "Cities per page",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ticketmaster-discover-city-events": {
+      "id": "ticketmaster-discover-city-events",
+      "method": "GET",
+      "path": "/ticketmaster/discover-city-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "city",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Ticketmaster discover city slug",
+          "in": "query",
+          "name": "city",
+          "required": true,
+          "type": "string",
+          "x-example": "new-york-city"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter country code matching the selected city",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based page",
+          "in": "query",
+          "maximum": 49,
+          "minimum": 0,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ticketmaster-event": {
+      "id": "ticketmaster-event",
+      "method": "GET",
+      "path": "/ticketmaster/event",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Ticketmaster event id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "04006319DDEA2CD5"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ticketmaster-search-events": {
+      "id": "ticketmaster-search-events",
+      "method": "GET",
+      "path": "/ticketmaster/search-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevance",
+            "date"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Artist, event, team, or venue query",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "ariana grande"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based page (0-49)",
+          "in": "query",
+          "maximum": 49,
+          "minimum": 0,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": "relevance",
+          "description": "Result order",
+          "enum": [
+            "relevance",
+            "date"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ticketmaster-suggest": {
+      "id": "ticketmaster-suggest",
+      "method": "GET",
+      "path": "/ticketmaster/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Partial artist, event, team, or venue query",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "arian"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ticketmaster-trending-attractions": {
+      "id": "ticketmaster-trending-attractions",
+      "method": "GET",
+      "path": "/ticketmaster/trending-attractions",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ticketmaster-venue": {
+      "id": "ticketmaster-venue",
+      "method": "GET",
+      "path": "/ticketmaster/venue",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Ticketmaster venue id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "32882"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ticketmaster-venue-enhanced-details": {
+      "id": "ticketmaster-venue-enhanced-details",
+      "method": "GET",
+      "path": "/ticketmaster/venue-enhanced-details",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Ticketmaster venue id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "32882"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ticketmaster-venue-events": {
+      "id": "ticketmaster-venue-events",
+      "method": "GET",
+      "path": "/ticketmaster/venue-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevance",
+            "date"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Ticketmaster venue id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "32882"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based page (0-49)",
+          "in": "query",
+          "maximum": 49,
+          "minimum": 0,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": "date",
+          "description": "Result order",
+          "enum": [
+            "relevance",
+            "date"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
