@@ -1,0 +1,2187 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.Attraction": {
+      "properties": {
+        "classification": {
+          "$ref": "#/definitions/ticketmaster.Classification"
+        },
+        "discovery_id": {
+          "example": "K8vZ9172Qo7",
+          "type": "string"
+        },
+        "has_artist_video": {
+          "type": "boolean"
+        },
+        "id": {
+          "example": "1688071",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "Ariana Grande",
+          "type": "string"
+        },
+        "setlist_source_url": {
+          "type": "string"
+        },
+        "setlists": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.Setlist"
+          },
+          "type": "array"
+        },
+        "synopsis": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.AttractionRef": {
+      "properties": {
+        "discovery_id": {
+          "example": "K8vZ9172Qo7",
+          "type": "string"
+        },
+        "id": {
+          "example": "1688071",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "Ariana Grande",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.AttractionRelatedResponse": {
+      "properties": {
+        "attraction_id": {
+          "example": "1688071",
+          "type": "string"
+        },
+        "attractions": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.AttractionRef"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.AttractionResponse": {
+      "properties": {
+        "attraction": {
+          "$ref": "#/definitions/ticketmaster.Attraction"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.AttractionReviewsResponse": {
+      "properties": {
+        "ai_review_summary": {
+          "type": "string"
+        },
+        "attraction_id": {
+          "example": "1688071",
+          "type": "string"
+        },
+        "average_rating": {
+          "example": 4.6,
+          "type": "number"
+        },
+        "best_rating": {
+          "example": 5,
+          "type": "number"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "limit": {
+          "example": 10,
+          "type": "integer"
+        },
+        "offset": {
+          "example": 0,
+          "type": "integer"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.Review"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "time_zone": {
+          "example": "America/New_York",
+          "type": "string"
+        },
+        "total": {
+          "example": 2024,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.Classification": {
+      "properties": {
+        "genre": {
+          "example": "Pop",
+          "type": "string"
+        },
+        "segment": {
+          "example": "Music",
+          "type": "string"
+        },
+        "sub_genre": {
+          "example": "Electro Pop",
+          "type": "string"
+        },
+        "sub_type": {
+          "example": "Musician",
+          "type": "string"
+        },
+        "type": {
+          "example": "Individual",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.DiscoverCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.DiscoverCategory"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "section": {
+          "type": "string"
+        },
+        "source_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.DiscoverCategory": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "major": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.DiscoverCitiesResponse": {
+      "properties": {
+        "cities": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.DiscoverCity"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "country": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.DiscoverCity": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.EventDetail": {
+      "properties": {
+        "attractions": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.AttractionRef"
+          },
+          "type": "array"
+        },
+        "cancelled": {
+          "type": "boolean"
+        },
+        "classification": {
+          "$ref": "#/definitions/ticketmaster.Classification"
+        },
+        "currency": {
+          "example": "USD",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "discovery_id": {
+          "example": "vv1A7ZkG_GkdqBxS4",
+          "type": "string"
+        },
+        "event_change_status": {
+          "example": "none",
+          "type": "string"
+        },
+        "event_type": {
+          "example": "STANDARD",
+          "type": "string"
+        },
+        "id": {
+          "example": "04006319DDEA2CD5",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "limited_availability": {
+          "type": "boolean"
+        },
+        "onsale_time": {
+          "example": "2025-09-10T15:00:00Z",
+          "type": "string"
+        },
+        "postponed": {
+          "type": "boolean"
+        },
+        "presales": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.Presale"
+          },
+          "type": "array"
+        },
+        "product_type": {
+          "example": "General",
+          "type": "string"
+        },
+        "rescheduled": {
+          "type": "boolean"
+        },
+        "seatmap_url": {
+          "type": "string"
+        },
+        "sold_out": {
+          "type": "boolean"
+        },
+        "start_time": {
+          "example": "2026-08-04T02:00:00Z",
+          "type": "string"
+        },
+        "tba": {
+          "type": "boolean"
+        },
+        "ticketing_status": {
+          "example": "UNKNOWN",
+          "type": "string"
+        },
+        "time_zone": {
+          "example": "America/Chicago",
+          "type": "string"
+        },
+        "title": {
+          "example": "Ariana Grande - The Eternal Sunshine Tour",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "venue": {
+          "$ref": "#/definitions/ticketmaster.VenueRef"
+        },
+        "virtual": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.EventResponse": {
+      "properties": {
+        "event": {
+          "$ref": "#/definitions/ticketmaster.EventDetail"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.EventSummary": {
+      "properties": {
+        "attractions": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.AttractionRef"
+          },
+          "type": "array"
+        },
+        "cancelled": {
+          "type": "boolean"
+        },
+        "discovery_id": {
+          "example": "vv1A7ZkG_GkdqBxS4",
+          "type": "string"
+        },
+        "event_change_status": {
+          "example": "none",
+          "type": "string"
+        },
+        "id": {
+          "example": "04006319DDEA2CD5",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "limited_availability": {
+          "type": "boolean"
+        },
+        "onsale_time": {
+          "example": "2025-09-10T15:00:00Z",
+          "type": "string"
+        },
+        "postponed": {
+          "type": "boolean"
+        },
+        "presales": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.Presale"
+          },
+          "type": "array"
+        },
+        "rescheduled": {
+          "type": "boolean"
+        },
+        "seatmap_url": {
+          "type": "string"
+        },
+        "sold_out": {
+          "type": "boolean"
+        },
+        "start_time": {
+          "example": "2026-08-04T02:00:00Z",
+          "type": "string"
+        },
+        "tba": {
+          "type": "boolean"
+        },
+        "ticketing_status": {
+          "example": "UNKNOWN",
+          "type": "string"
+        },
+        "time_zone": {
+          "example": "America/Chicago",
+          "type": "string"
+        },
+        "title": {
+          "example": "Ariana Grande - The Eternal Sunshine Tour",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "venue": {
+          "$ref": "#/definitions/ticketmaster.VenueRef"
+        },
+        "virtual": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.EventsResponse": {
+      "properties": {
+        "count": {
+          "example": 20,
+          "type": "integer"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.EventSummary"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "sort": {
+          "example": "date",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 28,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.Presale": {
+      "properties": {
+        "end_time": {
+          "example": "2025-09-10T03:00:00Z",
+          "type": "string"
+        },
+        "name": {
+          "example": "Artist Presale",
+          "type": "string"
+        },
+        "start_time": {
+          "example": "2025-09-09T15:00:00Z",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.Review": {
+      "properties": {
+        "city": {
+          "example": "Chicago",
+          "type": "string"
+        },
+        "date_created": {
+          "example": "2026-08-14T16:14:29Z",
+          "type": "string"
+        },
+        "nick_name": {
+          "example": "Lynn",
+          "type": "string"
+        },
+        "rating": {
+          "example": 5,
+          "type": "integer"
+        },
+        "review": {
+          "type": "string"
+        },
+        "title": {
+          "example": "Best concert of my life",
+          "type": "string"
+        },
+        "venue": {
+          "example": "United Center",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.Setlist": {
+      "properties": {
+        "city_name": {
+          "example": "London",
+          "type": "string"
+        },
+        "country_name": {
+          "example": "United Kingdom",
+          "type": "string"
+        },
+        "event_date": {
+          "example": "2026-08-20",
+          "type": "string"
+        },
+        "sets": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.SetlistSet"
+          },
+          "type": "array"
+        },
+        "tour_name": {
+          "example": "Eternal Sunshine",
+          "type": "string"
+        },
+        "venue_name": {
+          "example": "The O2 Arena",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.SetlistSet": {
+      "properties": {
+        "name": {
+          "example": "Act I",
+          "type": "string"
+        },
+        "songs": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.SetlistSong"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.SetlistSong": {
+      "properties": {
+        "name": {
+          "example": "thank u, next",
+          "type": "string"
+        },
+        "original_artist": {
+          "example": "Lady Gaga",
+          "type": "string"
+        },
+        "performance_notes": {
+          "example": "extended outro",
+          "type": "string"
+        },
+        "pre_recorded": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.Suggestion": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "event_count": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.SuggestionsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.Suggestion"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.TrendingAttraction": {
+      "properties": {
+        "discovery_id": {
+          "example": "K8vZ9172Qo7",
+          "type": "string"
+        },
+        "genre": {
+          "example": "Pop",
+          "type": "string"
+        },
+        "genre_id": {
+          "example": "KnvZfZ7vAev",
+          "type": "string"
+        },
+        "id": {
+          "example": "1688071",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.TrendingAttractionImage"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "Ariana Grande",
+          "type": "string"
+        },
+        "rank": {
+          "example": 1,
+          "type": "integer"
+        },
+        "segment": {
+          "example": "Music",
+          "type": "string"
+        },
+        "segment_id": {
+          "example": "KZFzniwnSyZfZ7v7nJ",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.TrendingAttractionImage": {
+      "properties": {
+        "ratio": {
+          "example": "16_9",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.TrendingAttractionsResponse": {
+      "properties": {
+        "attractions": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.TrendingAttraction"
+          },
+          "type": "array"
+        },
+        "count": {
+          "example": 10,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.Venue": {
+      "properties": {
+        "address": {
+          "example": "1901 W Madison",
+          "type": "string"
+        },
+        "city": {
+          "example": "Chicago",
+          "type": "string"
+        },
+        "city_categories": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.VenueCityCategory"
+          },
+          "type": "array"
+        },
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "discovery_id": {
+          "example": "KovZpa2M7e",
+          "type": "string"
+        },
+        "id": {
+          "example": "32882",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "info": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.VenueInfoBlock"
+          },
+          "type": "array"
+        },
+        "latitude": {
+          "example": 41.881244,
+          "type": "number"
+        },
+        "longitude": {
+          "example": -87.674274,
+          "type": "number"
+        },
+        "name": {
+          "example": "United Center",
+          "type": "string"
+        },
+        "postal_code": {
+          "example": "60612",
+          "type": "string"
+        },
+        "seat_maps": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.VenueSeatMap"
+          },
+          "type": "array"
+        },
+        "state": {
+          "example": "IL",
+          "type": "string"
+        },
+        "time_zone": {
+          "example": "America/Chicago",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.VenueCityCategory": {
+      "properties": {
+        "id": {
+          "example": "KZFzniwnSyZfZ7v7nJ",
+          "type": "string"
+        },
+        "name": {
+          "example": "Concerts",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.VenueEnhancedDetailsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "header_image_url": {
+          "type": "string"
+        },
+        "related_links": {
+          "items": {
+            "$ref": "#/definitions/ticketmaster.VenueRelatedLink"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "venue_id": {
+          "example": "32882",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.VenueInfoBlock": {
+      "properties": {
+        "name": {
+          "example": "Parking",
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.VenueRef": {
+      "properties": {
+        "address": {
+          "example": "1901 W Madison",
+          "type": "string"
+        },
+        "city": {
+          "example": "Chicago",
+          "type": "string"
+        },
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "discovery_id": {
+          "example": "KovZpa2M7e",
+          "type": "string"
+        },
+        "id": {
+          "example": "32882",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "latitude": {
+          "example": 41.881244,
+          "type": "number"
+        },
+        "longitude": {
+          "example": -87.674274,
+          "type": "number"
+        },
+        "name": {
+          "example": "United Center",
+          "type": "string"
+        },
+        "postal_code": {
+          "example": "60612",
+          "type": "string"
+        },
+        "state": {
+          "example": "IL",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.VenueRelatedLink": {
+      "properties": {
+        "image_url": {
+          "type": "string"
+        },
+        "title": {
+          "example": "Chicago Bulls",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.VenueResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "venue": {
+          "$ref": "#/definitions/ticketmaster.Venue"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.VenueSeatMap": {
+      "properties": {
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "Chicago Bulls",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.attractionRelatedResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ticketmaster.AttractionRelatedResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.attractionResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ticketmaster.AttractionResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.attractionReviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ticketmaster.AttractionReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ticketmaster.DiscoverCategoriesResponse"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.citiesResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ticketmaster.DiscoverCitiesResponse"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.eventResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ticketmaster.EventResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.eventsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ticketmaster.EventsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.suggestionsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ticketmaster.SuggestionsResponse"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.trendingAttractionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ticketmaster.TrendingAttractionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.venueEnhancedDetailsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ticketmaster.VenueEnhancedDetailsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ticketmaster.venueResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ticketmaster.VenueResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/ticketmaster/attraction": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Ticketmaster attraction (artist, team or other event entity) by numeric `id`: name, synopsis, image, URL, classification (segment, genre, sub-genre) and `has_artist_video`. Past performance `setlists` and `setlist_source_url` appear only when available. An unknown attraction returns 404.",
+        "operationId": "ticketmaster-attraction",
+        "parameters": [
+          {
+            "description": "Numeric Ticketmaster attraction id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "1688071"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.attractionResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Ticketmaster attraction",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    },
+    "/ticketmaster/attraction-events": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists upcoming Ticketmaster events for the attraction with numeric `id`. `page` is zero-based, 0 to 49, default 0; `sort` is `relevance` or `date` (default). Each event has title, start time, time zone, venue, attractions, presales, seat map and status flags such as `sold_out` and `cancelled`. The response gives `total`.",
+        "operationId": "ticketmaster-attraction-events",
+        "parameters": [
+          {
+            "description": "Numeric Ticketmaster attraction id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "1688071"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based page (0-49)",
+            "in": "query",
+            "maximum": 49,
+            "minimum": 0,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": "date",
+            "description": "Result order",
+            "enum": [
+              "relevance",
+              "date"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.eventsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List an attraction's Ticketmaster events",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    },
+    "/ticketmaster/attraction-related": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the \"Fans Also Viewed\" attractions shown on one attraction's own page. An attraction with no recommendation data returns a valid empty list.",
+        "operationId": "ticketmaster-attraction-related",
+        "parameters": [
+          {
+            "description": "Numeric Ticketmaster attraction id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "1688071"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.attractionRelatedResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Ticketmaster attraction's related attractions",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    },
+    "/ticketmaster/attraction-reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists fan reviews for the Ticketmaster attraction with numeric `id`, with its `average_rating`, `best_rating`, `total` and Ticketmaster's own `ai_review_summary`. Each review has a rating, title, text, nickname, city, venue and date. `offset` runs 0 to 9995 (default 0); `limit` runs 10 to 50 (default 10).",
+        "operationId": "ticketmaster-attraction-reviews",
+        "parameters": [
+          {
+            "description": "Numeric Ticketmaster attraction id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "1688071"
+          },
+          {
+            "default": 0,
+            "description": "Result offset (0-9995)",
+            "in": "query",
+            "maximum": 9995,
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "default": 10,
+            "description": "Reviews per page (10-50)",
+            "in": "query",
+            "maximum": 50,
+            "minimum": 10,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.attractionReviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Ticketmaster attraction's fan reviews",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    },
+    "/ticketmaster/discover-categories": {
+      "get": {
+        "description": "Lists every current Concerts, Sports, Arts & Theater, and Family category with pagination. Section accepts `all`, `concerts`, `sports`, `arts-theater`, and `family`.",
+        "operationId": "ticketmaster-discover-categories",
+        "parameters": [
+          {
+            "default": "all",
+            "description": "Discover section",
+            "enum": [
+              "all",
+              "concerts",
+              "sports",
+              "arts-theater",
+              "family"
+            ],
+            "in": "query",
+            "name": "section",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "One-based page",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 50,
+            "description": "Categories per page",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Ticketmaster discover categories",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    },
+    "/ticketmaster/discover-category-events": {
+      "get": {
+        "description": "Lists events in a Ticketmaster discover category, identified by `category_id` from `ticketmaster-discover-categories`. `page` is zero-based, 0 to 49. Each event has title, start time, time zone, venue, attractions, presales, seat map and status flags such as `sold_out` and `cancelled`. The response gives `total` and `count`.",
+        "operationId": "ticketmaster-discover-category-events",
+        "parameters": [
+          {
+            "description": "Ticketmaster discover category id",
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "type": "string",
+            "x-example": "KnvZfZ7vAeA"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based page",
+            "in": "query",
+            "maximum": 49,
+            "minimum": 0,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.eventsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List events in a Ticketmaster discover category",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    },
+    "/ticketmaster/discover-cities": {
+      "get": {
+        "description": "Lists Ticketmaster's discover city destinations for a `country` (two-letter code, default `US`). Each city has a `slug`, name, canonical URL, locale and image. `page` starts at 1 and `per_page` runs 1 to 100. The response gives `total`. Pass a city `slug` to `ticketmaster-discover-city-events`.",
+        "operationId": "ticketmaster-discover-cities",
+        "parameters": [
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "One-based page",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 50,
+            "description": "Cities per page",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.citiesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Ticketmaster discover cities",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    },
+    "/ticketmaster/discover-city-events": {
+      "get": {
+        "description": "Lists events for a Ticketmaster discover city, identified by `city` (a slug from `ticketmaster-discover-cities`) and `country` (two-letter code matching the city, default `US`). It covers all municipalities grouped under that destination. `page` is zero-based, 0 to 49. Each event has title, start time, venue, attractions and status flags.",
+        "operationId": "ticketmaster-discover-city-events",
+        "parameters": [
+          {
+            "description": "Ticketmaster discover city slug",
+            "in": "query",
+            "name": "city",
+            "required": true,
+            "type": "string",
+            "x-example": "new-york-city"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter country code matching the selected city",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based page",
+            "in": "query",
+            "maximum": 49,
+            "minimum": 0,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.eventsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List events in a Ticketmaster discover city",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    },
+    "/ticketmaster/event": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Ticketmaster event by `id`: title, description, start time, time zone, currency, venue, attractions, classification, presales, on-sale time, seat map URL, and flags for sold out, cancelled, postponed, rescheduled and virtual. An unknown event returns 404; a concluded or removed event returns 410.",
+        "operationId": "ticketmaster-event",
+        "parameters": [
+          {
+            "description": "Ticketmaster event id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "04006319DDEA2CD5"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.eventResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Ticketmaster event",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    },
+    "/ticketmaster/search-events": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Ticketmaster events by artist, event, team, or venue. A zero total with an empty events list is a valid no-results response. The sort enum accepts `relevance` and `date`.",
+        "operationId": "ticketmaster-search-events",
+        "parameters": [
+          {
+            "description": "Artist, event, team, or venue query",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "ariana grande"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based page (0-49)",
+            "in": "query",
+            "maximum": 49,
+            "minimum": 0,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": "relevance",
+            "description": "Result order",
+            "enum": [
+              "relevance",
+              "date"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.eventsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Ticketmaster events",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    },
+    "/ticketmaster/suggest": {
+      "get": {
+        "description": "Returns autocomplete suggestions for a partial artist, event, team or venue name in `q`. Each suggestion has a title, `type`, category, URL, image and, when available, an `event_count`. The response also gives the echoed `query` and the `count` of suggestions.",
+        "operationId": "ticketmaster-suggest",
+        "parameters": [
+          {
+            "description": "Partial artist, event, team, or venue query",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "arian"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.suggestionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Suggest Ticketmaster artists, events, and venues",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    },
+    "/ticketmaster/trending-attractions": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a ranked list of currently-trending attractions across every segment (music, sports, arts and theater, family), not scoped to one category or city.",
+        "operationId": "ticketmaster-trending-attractions",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.trendingAttractionsResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List trending Ticketmaster attractions",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    },
+    "/ticketmaster/venue": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Ticketmaster venue by numeric `id`: name, address, city, state, country, postal code, coordinates, time zone, image, URL and visitor information as name and text entries. `seat_maps` and `city_categories` are omitted when none exist. An unknown venue returns 404.",
+        "operationId": "ticketmaster-venue",
+        "parameters": [
+          {
+            "description": "Numeric Ticketmaster venue id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "32882"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.venueResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Ticketmaster venue",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    },
+    "/ticketmaster/venue-enhanced-details": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns header branding imagery and external links (the venue's own site, resident teams) for major venues. Smaller venues without enhanced content return 404.",
+        "operationId": "ticketmaster-venue-enhanced-details",
+        "parameters": [
+          {
+            "description": "Numeric Ticketmaster venue id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "32882"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.venueEnhancedDetailsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Ticketmaster venue's enhanced branding details",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    },
+    "/ticketmaster/venue-events": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists upcoming Ticketmaster events at the venue with numeric `id`. `page` is zero-based, 0 to 49, default 0; `sort` is `relevance` or `date` (default). Each event has title, start time, time zone, attractions, presales, seat map and status flags such as `sold_out` and `cancelled`. The response gives `total`.",
+        "operationId": "ticketmaster-venue-events",
+        "parameters": [
+          {
+            "description": "Numeric Ticketmaster venue id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "32882"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based page (0-49)",
+            "in": "query",
+            "maximum": 49,
+            "minimum": 0,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": "date",
+            "description": "Result order",
+            "enum": [
+              "relevance",
+              "date"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ticketmaster.eventsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a venue's Ticketmaster events",
+        "tags": [
+          "ticketmaster"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "ticketmaster"
+    }
+  ]
+}
